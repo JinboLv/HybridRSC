@@ -1,0 +1,4 @@
+model:
+  variant: L
+training:
+  output: runs/hybridrsc_l
