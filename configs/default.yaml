@@ -1,0 +1,25 @@
+model:
+  variant: M
+  drop_path_rate: 0.1
+
+data:
+  root: data/RSCD
+  train_csv: data/splits/train.csv
+  val_csv: data/splits/val.csv
+  test_csv: data/splits/test.csv
+  workers: 8
+
+training:
+  seed: 3407
+  epochs: 60
+  batch_size: 256
+  lr_backbone: 0.0005
+  lr_head: 0.001
+  weight_decay: 0.05
+  betas: [0.9, 0.999]
+  warmup_epochs: 5
+  min_lr: 0.000001
+  clip_grad_norm: 5.0
+  amp: true
+  eval_batch_size: 32
+  output: runs/hybridrsc_m

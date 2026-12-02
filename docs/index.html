@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="HybridRSC: compact gated CNN–attention networks for fine-grained road surface classification. Explore recognition and efficiency results across 25 compact models.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="HybridRSC — See the surface. Keep it compact.">
+  <meta property="og:description" content="Compact gated CNN–attention networks (1.54–8.75M params) evaluated across 25 compact models on the 49,500-patch official RSCD test split.">
+  <meta property="og:url" content="https://github.com/JinboLv/HybridRSC">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="HybridRSC — See the surface. Keep it compact.">
+  <meta name="twitter:description" content="Compact gated CNN–attention networks for fine-grained road surface classification.">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <title>HybridRSC — See the surface. Keep it compact.</title>
+  <link rel="preload" href="assets/source-serif-4-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css"><script src="data.js" defer></script><script src="app.js" defer></script>
+  <link rel="stylesheet" href="showcase.css"><script src="showcase.js" defer></script>
+</head>
+<body>
+<div class="reading-progress" aria-hidden="true"></div>
+<header>
+  <a class="wordmark" href="#top">Hybrid<span>RSC</span></a>
+  <nav aria-label="Project navigation">
+    <a href="#overview">Overview</a>
+    <a href="#benchmark">Benchmark</a>
+    <a href="#runtime">Efficiency</a>
+    <a href="#scaling">Scaling</a>
+    <a href="#analysis">Analysis</a>
+  </nav>
+  <button class="preview-label" id="motion-toggle" aria-pressed="false">Enable motion</button>
+</header>
+<main id="top">
+  <section class="motion-showcase wrap" id="motion-showcase" aria-label="HybridRSC animated research showcase"></section>
+  <section class="hero wrap">
+    <div class="hero-bottom">
+      <div>
+        <div class="eyebrow">Computer vision / Road surface understanding</div>
+        <h1 class="hero-lead">See the surface.<br>Keep it compact.</h1>
+        <p class="hero-summary">Compact gated CNN–attention networks for fine-grained road surface classification. Local texture and spatial context, balanced across four width-scaled model sizes.</p>
+        <div class="hero-actions">
+          <a class="button" href="#benchmark">Explore the results</a>
+          <a class="button button-secondary" href="https://github.com/JinboLv/HybridRSC" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a class="button button-secondary" href="#citation">BibTeX</a>
+        </div>
+      </div>
+      <div class="hero-note">
+        <span class="eyebrow">The research question</span>
+        <p>How much road understanding can fit into a compact model?</p>
+        <div class="attribute-tags"><span>Condition</span><span>Material</span><span>Unevenness</span></div>
+        <small>27 visual surface classes · Official RSCD split</small>
+      </div>
+    </div>
+  </section>
+  <section class="metric-strip wrap" aria-label="Key results"><div><span class="big">92.94<span>%</span></span><p>Test accuracy · HybridRSC-L</p></div><div><span class="big">3.906<span>M</span></span><p>Parameters · HybridRSC-M</p></div><div><span class="big">66.1<span>%</span></span><p>Lower GPU latency · M vs. RSPNet-L</p></div><div><span class="big">25<span> models</span></span><p>Eight families · One evaluation policy</p></div></section>
+  <section class="wrap section" id="overview"><div class="section-heading"><div><span class="eyebrow">The compact advantage</span><h2>More recognition.<br>Less time waiting.</h2></div><p>At a similar parameter budget, HybridRSC-M improves recognition over released RSPNet-L while reducing measured latency and memory.</p></div>
+    <div class="comparison reveal"><div class="comparison-copy"><span class="eyebrow">HybridRSC-M vs. RSPNet-L</span><div class="delta">+0.59<span>pp</span></div><p>Official-test accuracy</p><small>92.64% vs. 92.05% · 49,500 patches</small><hr><p class="subtle">The paired accuracy gain has a 95% interval of <strong>+0.38 to +0.81 pp</strong>. Smaller recognition gaps to EfficientNet-B0 remain inconclusive.</p></div><div class="comparison-bars"><div class="chart-label">GPU batch-1 latency <span>Lower is better</span></div><div class="simple-row"><div><strong>HybridRSC-M</strong><span>2.429 ms</span></div><div class="track"><i class="accent" style="--bar:33.9%"></i></div></div><div class="simple-row"><div><span>RSPNet-L</span><span>7.164 ms</span></div><div class="track"><i style="--bar:100%"></i></div></div><div class="comparison-foot"><div><strong>51.1%</strong><span>lower end-to-end latency</span></div><div><strong>43.4%</strong><span>less peak B32 memory</span></div></div><p class="caption">Table 2 · RTX 5090 · FP32 eager · Three-view inference. GPU timing is shared-session; E2E includes warm-cache JPEG decoding through CPU label return.</p></div></div>
+  </section>
+  <section class="wrap section" id="benchmark"><div class="section-heading"><div><span class="eyebrow">The wider picture</span><h2>Small footprint.<br>Strong company.</h2></div><p>Explore all 25 models. Switch the horizontal axis to compare recognition against model size or end-to-end latency.</p></div>
+    <div class="chart-toolbar">
+      <div class="segmented" aria-label="Horizontal axis"><button class="active" data-axis="params" aria-pressed="true">Model size</button><button data-axis="e2e" aria-pressed="false">End-to-end latency</button></div>
+      <div class="toolbar-selects">
+        <label class="metric-select">Inspect <select id="model-picker"></select></label>
+        <label class="metric-select">Metric <select id="metric"><option value="acc">Accuracy</option><option value="f1">Macro-F1</option></select></label>
+      </div>
+    </div>
+    <div class="scatter-layout"><div class="plot-shell"><div class="scatter-scroll" tabindex="0" role="region" aria-label="Model benchmark chart, scroll horizontally on small screens"><svg id="scatter" viewBox="0 0 820 470" aria-label="Interactive model benchmark chart"></svg></div><div id="legend" class="legend"></div></div><aside class="model-detail" aria-live="polite"><span class="eyebrow">Selected model</span><h3 id="selected-name">HybridRSC-M</h3><dl id="selected-stats"></dl><p>Select a model above, click a point, or focus it with your keyboard. On small screens, swipe the chart horizontally.</p></aside></div>
+    <p class="caption">Table 2 · Fixed checkpoints · Official RSCD test split · All models use the same three-view policy. E2E values are means of three session medians. RSPNet uses author-released weights; other models use the shared training recipe.</p>
+    <details class="data-table"><summary>View all 25 model results (click column headers to sort)</summary><div class="table-scroll"><table id="benchmark-table"><caption>Official-test results from Table 2</caption><thead><tr>
+      <th scope="col"><button class="sort-btn" data-sort="name" data-dir="asc">Model</button></th>
+      <th scope="col"><button class="sort-btn" data-sort="params" data-dir="asc">Params (M)</button></th>
+      <th scope="col"><button class="sort-btn" data-sort="acc" data-dir="desc">Accuracy (%)</button></th>
+      <th scope="col"><button class="sort-btn" data-sort="f1" data-dir="desc">Macro-F1 (%)</button></th>
+      <th scope="col"><button class="sort-btn" data-sort="gpuB1" data-dir="asc">GPU B1 (ms)</button></th>
+      <th scope="col"><button class="sort-btn" data-sort="gpuB32" data-dir="desc">GPU B32 (img/s)</button></th>
+      <th scope="col"><button class="sort-btn" data-sort="e2e" data-dir="asc">E2E med. (ms)</button></th>
+      <th scope="col"><button class="sort-btn" data-sort="mem" data-dir="asc">Peak mem. (MiB)</button></th>
+    </tr></thead><tbody id="benchmark-rows"></tbody></table></div></details>
+  </section>
+  <section class="runtime-band" id="runtime"><div class="wrap section"><div class="section-heading"><div><span class="eyebrow">Measure what matters</span><h2>Efficiency is more<br>than a FLOP count.</h2></div><p>Execution changes the trade-off. Compare eager and compiled inference, or click any model row to inspect its measured latency and throughput.</p></div><div class="runtime-grid"><div><div class="segmented" aria-label="Execution backend"><button data-backend="eager" aria-pressed="false">FP32 eager</button><button class="active" data-backend="compiled" aria-pressed="true">Compiled</button></div><div id="runtime-bars" class="runtime-bars" aria-live="polite"></div><p class="caption">Table 5 · GPU batch-1 latency (ms) · Mean ± SD of three session medians · RTX 5090 · FP32, TF32 off · Three views · Compilation time excluded.</p></div><div class="runtime-insight" aria-live="polite"><span class="eyebrow" id="runtime-label">Compiled · HybridRSC-M</span><div class="runtime-number"><span id="runtime-value">0.964</span><small>ms</small></div><p id="runtime-description">A three-view road patch in under a millisecond on the measured RTX 5090 setup.</p><div class="runtime-secondary"><strong id="runtime-throughput">5,048</strong><span>img/s at B32</span></div><p class="caption">Click any model on the left to compare backends. GPU-input execution, not camera-to-control latency.</p></div></div></div></section>
+  <section class="wrap section" id="scaling"><div class="section-heading"><div><span class="eyebrow">Four sizes. One family.</span><h2>Choose your balance.</h2></div><p>Scale model width to move along the recognition–compute trade-off. Three independent training seeds test repeatability at every size.</p></div><div class="scale-tabs" role="group" aria-label="Model size"><button data-scale="T" aria-pressed="false">T <span>Tiny</span></button><button data-scale="S" aria-pressed="false">S <span>Small</span></button><button data-scale="M" class="active" aria-pressed="true">M <span>Medium</span></button><button data-scale="L" aria-pressed="false">L <span>Large</span></button></div><div class="scale-detail" id="scale-detail" aria-live="polite"></div><p class="caption">Tables 1 &amp; 3 · Recognition is official-test mean ± sample SD across seeds 3407, 3408 and 3409. Parameter and GFLOP counts are per model and per crop respectively.</p></section>
+  <section class="wrap section" id="analysis"><div class="section-heading"><div><span class="eyebrow">Beyond the headline number</span><h2>Where the gains<br>actually happen.</h2></div><p>HybridRSC-M improves F1 in 22 of 27 classes against released RSPNet-L. Inspect the gains alongside the remaining weaknesses.</p></div><div class="analysis-grid"><div><div class="chart-label">Per-class F1 difference <span>Percentage points</span></div><div id="class-bars"></div><button class="text-button" id="class-toggle" aria-expanded="false">Show all 27 classes</button><p class="caption">Figure 3 · HybridRSC-M minus released RSPNet-L · Official test split. Initial view shows the five largest gains and all five declines.</p></div><aside class="error-panel"><span class="eyebrow">What remains difficult</span><h3>Texture is still<br>the hard part.</h3><div class="donut" role="img" aria-label="HybridRSC-L errors: unevenness only 47.6%, condition only 26.1%, material only 13.6%, multiple attributes 12.7%"><div><strong>47.6<span>%</span></strong><span>unevenness only</span></div></div><ul class="error-legend"><li><i></i>Unevenness only <strong>47.6%</strong></li><li><i></i>Condition only <strong>26.1%</strong></li><li><i></i>Material only <strong>13.6%</strong></li><li><i></i>Multiple attributes <strong>12.7%</strong></li></ul><p class="caption">Section 5.5 · Breakdown of HybridRSC-L’s 3,495 official-test errors. Different checkpoint from the per-class comparison.</p></aside></div></section>
+  <section class="wrap section closing" id="citation">
+    <span class="eyebrow">The takeaway</span>
+    <h2>Compact models.<br><em>Measured trade-offs.</em></h2>
+    <p>HybridRSC brings fine-grained road understanding into a 1.54–8.75M parameter family. Its value lies in the balance between recognition, latency and memory.</p>
+    <div class="cite-box">
+      <div class="cite-head">
+        <span class="eyebrow">Citation (BibTeX)</span>
+        <button class="copy-btn" id="copy-bibtex" type="button">Copy BibTeX</button>
+      </div>
+      <pre id="bibtex-code">@misc{lv2026hybridrsc,
+  title         = {HybridRSC: Compact Gated CNN--Attention Networks for Fine-Grained Road Surface Classification},
+  author        = {Jinbo Lv and Junzhi Zhang and Chengkun He and Ruihai Ma and Dongsheng Sun and Yan Wu and Shijie Zhao and Minghui Chen and Yuhong Jiang and Xinhan Li and Chen Cai and Tianyi Lu and Shanxing Zhang and Yan'an Zhang},
+  year          = {2026},
+  eprint        = {2612.01231},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CV},
+  url           = {https://arxiv.org/abs/2612.01231}
+}</pre>
+    </div>
+    <details><summary>Evaluation scope &amp; limitations</summary><p>Results use pre-cropped RSCD road patches, not full driving scenes. Only HybridRSC has three independent training seeds. RSPNet uses released checkpoints; other benchmark families share a 60-epoch recipe without per-model tuning. The small recognition gaps to EfficientNet-B0 and EfficientNetV2-B2 are statistically inconclusive. Runtime is measured on RTX 5090 GPUs, not automotive hardware. Visual surface labels are not friction measurements.</p></details>
+  </section>
+</main>
+<footer class="wrap">
+  <span>HybridRSC · Official RSCD Benchmark</span>
+  <span><a href="https://github.com/JinboLv/HybridRSC" target="_blank" rel="noopener noreferrer">GitHub</a> · MIT License</span>
+  <a href="#top">Back to top</a>
+</footer>
+<noscript><p class="wrap">Enable JavaScript to explore interactive charts. The overview and research summary remain available above.</p></noscript>
+</body></html>
